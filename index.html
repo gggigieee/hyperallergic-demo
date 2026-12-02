@@ -1,1 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="An independent student concept for a colorful, searchable art image gallery.">
+    <title>Hyperallergic Smart Catalog — Independent Student Concept</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Smart Catalog home">
+        <span class="wordmark-name">HYPERALLERGIC</span>
+        <span class="wordmark-divider"></span>
+        <span class="wordmark-product">SMART<br>CATALOG</span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a class="nav-link active" href="#catalog">The catalog</a>
+        <a class="nav-link" href="#about">About the project</a>
+      </nav>
+      <a class="about-link" href="#about">A student concept <span aria-hidden="true">↗</span></a>
+    </header>
 
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-mark"></span> A visual discovery experiment <span class="eyebrow-number">01 / 09</span></div>
+          <h1 id="page-title">Image Gallery<span class="heading-period">.</span></h1>
+          <p class="intro-description">Search by medium, dominant color, or visual clues from each image.</p>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="Search artworks">
+        <form id="search-form" role="search">
+          <label class="sr-only" for="search-input">Search by medium, color, or visual clues</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <input id="search-input" type="search" autocomplete="off" placeholder="Search titles, subjects, colors, materials, or mediums…">
+          <button class="search-button" type="submit">Search images <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="suggestions">
+          <span class="suggestion-label">A few ways in</span>
+          <button class="suggestion" type="button" data-query="blue">Mostly blue</button>
+          <button class="suggestion" type="button" data-query="portrait">Portraits</button>
+          <button class="suggestion" type="button" data-query="wood">Made of wood</button>
+          <button class="suggestion" type="button" data-query="quiet room">Quiet rooms</button>
+          <span class="live-hint"><span class="live-hint-dot"></span> Pictures appear as you type</span>
+        </div>
+      </section>
+
+      <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <div class="eyebrow section-eyebrow"><span class="eyebrow-mark"></span> The collection</div>
+            <h2 id="catalog-title">A starting point<span class="heading-period">.</span></h2>
+          </div>
+          <div class="collection-note"><span class="live-dot"></span> <span id="result-count">9 works</span> <span class="note-divider">/</span> a little of everything</div>
+        </div>
+
+        <div class="filter-row">
+          <div class="medium-filters" role="group" aria-label="Filter by medium">
+            <button class="filter-button selected" type="button" data-medium="all" aria-pressed="true">All works <span class="filter-count">09</span></button>
+            <button class="filter-button" type="button" data-medium="Painting" aria-pressed="false">Painting <span class="filter-count">02</span></button>
+            <button class="filter-button" type="button" data-medium="Sculpture" aria-pressed="false">Sculpture <span class="filter-count">02</span></button>
+            <button class="filter-button" type="button" data-medium="Photography" aria-pressed="false">Photography <span class="filter-count">04</span></button>
+            <button class="filter-button" type="button" data-medium="Film" aria-pressed="false">Film <span class="filter-count">01</span></button>
+          </div>
+          <div class="color-filter" role="group" aria-label="Filter by dominant color">
+            <span>Filter by color</span>
+            <button class="color-swatch selected" type="button" data-color="all" aria-label="Any color" aria-pressed="true">All</button>
+            <button class="color-swatch swatch-warm" type="button" data-color="warm" aria-label="Warm colors" aria-pressed="false"></button>
+            <button class="color-swatch swatch-green" type="button" data-color="green" aria-label="Green" aria-pressed="false"></button>
+            <button class="color-swatch swatch-blue" type="button" data-color="blue" aria-label="Blue" aria-pressed="false"></button>
+            <button class="color-swatch swatch-red" type="button" data-color="red" aria-label="Red" aria-pressed="false"></button>
+            <button class="color-swatch swatch-neutral" type="button" data-color="neutral" aria-label="Neutral colors" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <div id="active-search" class="active-search" aria-live="polite" hidden>
+          <span>Showing matches for</span> <strong id="active-query"></strong>
+          <button id="clear-search" type="button" aria-label="Clear search">×</button>
+        </div>
+
+        <div id="artwork-grid" class="artwork-grid" aria-label="Artwork image results" aria-live="polite">
+          <article class="artwork-card" data-medium="Photography" data-color="neutral" data-visual-clues="SC-01 IMG_0605--1-.jpg soft neutrals framed photographs memory gallery wall museum exhibition art display white wall photo collection archive wall text many pictures framed art">
+            <div class="card-image-wrap" style="--art-backdrop: #cfcfc3">
+              <img class="card-image" src="IMG_0605--1-.jpg" alt="A gallery wall of framed photographs, handwritten stories, and one bright glint of light." loading="eager" decoding="async">
+              <button class="card-open" type="button" aria-label="Open A creative monument image"></button>
+              <span class="image-index">SC-01</span>
+              <button class="card-save" type="button" aria-label="Save A creative monument" aria-pressed="false">♡</button>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-medium medium-photography">Photography</span><span class="card-color"><span class="color-dot" style="--swatch: #cfcfc3"></span>Soft neutrals</span></div>
+              <h3 class="card-title">A creative monument</h3>
+              <p class="card-description">A gallery wall of framed photographs, handwritten stories, and one bright glint of light.</p>
+              <div class="card-tags"><span class="card-tag">framed photographs</span><span class="card-tag">memory</span><span class="card-tag">gallery wall</span></div>
+            </div>
+          </article>
+          <article class="artwork-card" data-medium="Photography" data-color="warm" data-visual-clues="SC-02 IMG_0670--1--2.jpg rust cream portrait woman curly hair orange dress family holding a photograph old family photo ancestor jewelry framed picture warm colors">
+            <div class="card-image-wrap" style="--art-backdrop: #a95737">
+              <img class="card-image" src="IMG_0670--1--2.jpg" alt="A woman in a burnt-orange dress holds a small, timeworn family portrait." loading="eager" decoding="async">
+              <button class="card-open" type="button" aria-label="Open Portrait with a keepsake image"></button>
+              <span class="image-index">SC-02</span>
+              <button class="card-save" type="button" aria-label="Save Portrait with a keepsake" aria-pressed="false">♡</button>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-medium medium-photography">Photography</span><span class="card-color"><span class="color-dot" style="--swatch: #a95737"></span>Rust &amp; cream</span></div>
+              <h3 class="card-title">Portrait with a keepsake</h3>
+              <p class="card-description">A woman in a burnt-orange dress holds a small, timeworn family portrait.</p>
+              <div class="card-tags"><span class="card-tag">portrait</span><span class="card-tag">rust orange</span><span class="card-tag">family</span></div>
+            </div>
+          </article>
+          <article class="artwork-card" data-medium="Photography" data-color="neutral" data-visual-clues="SC-03 IMG_0691--1-.jpg black and white portrait two people two men older man young man generations paired pictures chairs monochrome gallery diptych">
+            <div class="card-image-wrap" style="--art-backdrop: #4b4a47">
+              <img class="card-image" src="IMG_0691--1-.jpg" alt="Paired monochrome portraits set against the same patterned room." loading="eager" decoding="async">
+              <button class="card-open" type="button" aria-label="Open Two portraits, two generations image"></button>
+              <span class="image-index">SC-03</span>
+              <button class="card-save" type="button" aria-label="Save Two portraits, two generations" aria-pressed="false">♡</button>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-medium medium-photography">Photography</span><span class="card-color"><span class="color-dot" style="--swatch: #4b4a47"></span>Black &amp; white</span></div>
+              <h3 class="card-title">Two portraits, two generations</h3>
+              <p class="card-description">Paired monochrome portraits set against the same patterned room.</p>
+              <div class="card-tags"><span class="card-tag">portrait</span><span class="card-tag">black and white</span><span class="card-tag">diptych</span></div>
+            </div>
+          </article>
+          <article class="artwork-card" data-medium="Painting" data-color="green" data-visual-clues="SC-04 IMG_0723--1-.jpg moss ochre storefront landscape quiet old store country store building brick rural road trees green landscape faded sign small town">
+            <div class="card-image-wrap" style="--art-backdrop: #667250">
+              <img class="card-image" src="IMG_0723--1-.jpg" alt="A quiet old storefront, its sign faded, framed by green trees and an open road." loading="eager" decoding="async">
+              <button class="card-open" type="button" aria-label="Open The store at the end of the road image"></button>
+              <span class="image-index">SC-04</span>
+              <button class="card-save" type="button" aria-label="Save The store at the end of the road" aria-pressed="false">♡</button>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-medium medium-painting">Painting</span><span class="card-color"><span class="color-dot" style="--swatch: #667250"></span>Moss &amp; ochre</span></div>
+              <h3 class="card-title">The store at the end of the road</h3>
+              <p class="card-description">A quiet old storefront, its sign faded, framed by green trees and an open road.</p>
+              <div class="card-tags"><span class="card-tag">storefront</span><span class="card-tag">landscape</span><span class="card-tag">quiet</span></div>
+            </div>
+          </article>
+          <article class="artwork-card" data-medium="Photography" data-color="red" data-visual-clues="SC-05 IMG_0830--1-.jpg red black portrait gallery wall many portraits framed pictures gallery exhibition people man in a suit headshot red and orange photograph collection">
+            <div class="card-image-wrap" style="--art-backdrop: #c93229">
+              <img class="card-image" src="IMG_0830--1-.jpg" alt="A wall of intimate portraits: a seated figure, a familiar face, and a flash of red." loading="eager" decoding="async">
+              <button class="card-open" type="button" aria-label="Open Many ways of seeing image"></button>
+              <span class="image-index">SC-05</span>
+              <button class="card-save" type="button" aria-label="Save Many ways of seeing" aria-pressed="false">♡</button>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-medium medium-photography">Photography</span><span class="card-color"><span class="color-dot" style="--swatch: #c93229"></span>Red &amp; black</span></div>
+              <h3 class="card-title">Many ways of seeing</h3>
+              <p class="card-description">A wall of intimate portraits: a seated figure, a familiar face, and a flash of red.</p>
+              <div class="card-tags"><span class="card-tag">portrait</span><span class="card-tag">gallery wall</span><span class="card-tag">red</span></div>
+            </div>
+          </article>
+          <article class="artwork-card" data-medium="Sculpture" data-color="neutral" data-visual-clues="SC-06 img_5835.jpg charcoal ivory ceramic animal wood figure little black animal dog cat lying sculpture small white sculpture wall mounted shelf glossy dark sculpture">
+            <div class="card-image-wrap" style="--art-backdrop: #6d6963">
+              <img class="card-image" src="img_5835.jpg" alt="A glossy dark animal rests on a wooden shelf; a small pale form hangs above it." loading="eager" decoding="async">
+              <button class="card-open" type="button" aria-label="Open A small creature, looking up image"></button>
+              <span class="image-index">SC-06</span>
+              <button class="card-save" type="button" aria-label="Save A small creature, looking up" aria-pressed="false">♡</button>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-medium medium-sculpture">Sculpture</span><span class="card-color"><span class="color-dot" style="--swatch: #6d6963"></span>Charcoal &amp; ivory</span></div>
+              <h3 class="card-title">A small creature, looking up</h3>
+              <p class="card-description">A glossy dark animal rests on a wooden shelf; a small pale form hangs above it.</p>
+              <div class="card-tags"><span class="card-tag">ceramic</span><span class="card-tag">animal</span><span class="card-tag">wood</span></div>
+            </div>
+          </article>
+          <article class="artwork-card" data-medium="Painting" data-color="blue" data-visual-clues="SC-07 img_58451.jpg deep blue diptych abstract two blue panels night sky stars white splashes speckled constellation ocean blue abstract art paired artwork">
+            <div class="card-image-wrap" style="--art-backdrop: #173d62">
+              <img class="card-image" src="img_58451.jpg" alt="Two deep-blue panels scattered with white specks, like light caught over water." loading="eager" decoding="async">
+              <button class="card-open" type="button" aria-label="Open Night sky, twice image"></button>
+              <span class="image-index">SC-07</span>
+              <button class="card-save" type="button" aria-label="Save Night sky, twice" aria-pressed="false">♡</button>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-medium medium-painting">Painting</span><span class="card-color"><span class="color-dot" style="--swatch: #173d62"></span>Deep blue</span></div>
+              <h3 class="card-title">Night sky, twice</h3>
+              <p class="card-description">Two deep-blue panels scattered with white specks, like light caught over water.</p>
+              <div class="card-tags"><span class="card-tag">blue</span><span class="card-tag">diptych</span><span class="card-tag">abstract</span></div>
+            </div>
+          </article>
+          <article class="artwork-card" data-medium="Sculpture" data-color="warm" data-visual-clues="SC-08 img_5848.jpg warm wood black chair floor wooden chair stool rough timber wood sculpture orange clamp black shape gallery floor found wood seat">
+            <div class="card-image-wrap" style="--art-backdrop: #805b3c">
+              <img class="card-image" src="img_5848.jpg" alt="A rough wooden chair-like form stands alone on a honey-colored floor." loading="eager" decoding="async">
+              <button class="card-open" type="button" aria-label="Open The shape of a seat image"></button>
+              <span class="image-index">SC-08</span>
+              <button class="card-save" type="button" aria-label="Save The shape of a seat" aria-pressed="false">♡</button>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-medium medium-sculpture">Sculpture</span><span class="card-color"><span class="color-dot" style="--swatch: #805b3c"></span>Wood &amp; black</span></div>
+              <h3 class="card-title">The shape of a seat</h3>
+              <p class="card-description">A rough wooden chair-like form stands alone on a honey-colored floor.</p>
+              <div class="card-tags"><span class="card-tag">wood</span><span class="card-tag">chair</span><span class="card-tag">floor</span></div>
+            </div>
+          </article>
+          <article class="artwork-card" data-medium="Film" data-color="blue" data-visual-clues="SC-09 img_5859.jpg blue timber sequence gallery moving image six pictures six panels gallery installation white room wood floor small artworks row of images blue purple sculptures exhibition view quiet room">
+            <div class="card-image-wrap" style="--art-backdrop: #536c78">
+              <img class="card-image" src="img_5859.jpg" alt="Six small blue-toned images hang in sequence inside a quiet room with a timber floor." loading="eager" decoding="async">
+              <button class="card-open" type="button" aria-label="Open A room in six quiet frames image"></button>
+              <span class="image-index">SC-09</span>
+              <button class="card-save" type="button" aria-label="Save A room in six quiet frames" aria-pressed="false">♡</button>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-medium medium-film">Film</span><span class="card-color"><span class="color-dot" style="--swatch: #536c78"></span>Blue &amp; timber</span></div>
+              <h3 class="card-title">A room in six quiet frames</h3>
+              <p class="card-description">Six small blue-toned images hang in sequence inside a quiet room with a timber floor.</p>
+              <div class="card-tags"><span class="card-tag">sequence</span><span class="card-tag">gallery</span><span class="card-tag">blue</span></div>
+            </div>
+          </article>
+        </div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-sparkle">✳</span>
+          <h3>No works found this time.</h3>
+          <p>Try a different color, medium, or a more open-ended description.</p>
+          <button id="reset-filters" class="reset-button" type="button">Reset the catalog <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <span class="about-symbol" aria-hidden="true">✳</span>
+        <div>
+          <div class="eyebrow section-eyebrow">A note on this prototype</div>
+          <h2>Made for looking.<br><em>Built for wondering.</em></h2>
+        </div>
+        <p>Smart Catalog is an independent student-project concept exploring how AI-assisted visual search might help readers rediscover art. Artwork records and descriptions here are illustrative; this is not an official Hyperallergic product.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="footer-wordmark" href="#">HYPERALLERGIC <span>SMART CATALOG</span></a>
+      <span>AN INDEPENDENT STUDENT CONCEPT</span>
+      <a href="#page-title">Back to top ↑</a>
+    </footer>
+    <dialog id="artwork-preview" class="artwork-preview" aria-labelledby="preview-title">
+      <button class="preview-close" type="button" aria-label="Close image preview">×</button>
+      <img id="preview-image" class="preview-image" src="" alt="">
+      <div class="preview-details">
+        <span id="preview-medium" class="card-medium"></span>
+        <span id="preview-color" class="card-color"></span>
+        <h2 id="preview-title"></h2>
+        <section class="preview-evidence" aria-labelledby="preview-evidence-title">
+          <h3 id="preview-evidence-title">Context &amp; visual clues</h3>
+          <p id="preview-description"></p>
+          <div id="preview-tags" class="preview-tags" aria-label="Clues from this record"></div>
+        </section>
+        <p class="preview-note">Illustrative student-project record; no publication metadata supplied</p>
+      </div>
+    </dialog>
+    <script src="./app.js?v=4"></script>
+  </body>
+</html>
